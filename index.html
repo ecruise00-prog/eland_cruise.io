@@ -6,7 +6,7 @@
   <title>이랜드크루즈 인플루언서 초청 안내</title>
   <style>
     :root {
-      --primary: #1a365d;
+      --primary: #0b2240;
       --accent: #2b6cb0;
       --bg: #f4f6f9;
       --card: #ffffff;
@@ -32,18 +32,21 @@
     /* 메인 컨테이너 */
     #app { display: none; max-width: 480px; margin: 0 auto; padding: 16px; }
 
-    /* 헤더 배너 */
+    /* 상단 딥네이비 배너 */
     .header {
-      background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
-      color: #fff; padding: 24px 20px; border-radius: 16px; margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(26, 54, 93, 0.15);
+      background: linear-gradient(135deg, #061529 0%, #0d2b52 100%);
+      color: #ffffff; padding: 28px 24px 30px 24px; border-radius: 20px; margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(6, 21, 41, 0.18);
     }
-    .header .badge {
-      display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 10px;
-      border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 10px;
+    .brand-wordmark {
+      font-size: 13px; font-weight: 800; letter-spacing: 1.4px;
+      color: rgba(255, 255, 255, 0.88); margin-bottom: 16px;
+      font-style: italic;
     }
-    .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-    .header p { font-size: 14px; opacity: 0.9; }
+    .header-status-title {
+      font-size: 24px; font-weight: 800; line-height: 1.35; letter-spacing: -0.4px;
+      word-break: keep-all;
+    }
 
     /* 카드 공통 */
     .card {
@@ -54,14 +57,6 @@
       font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 12px;
       display: flex; justify-content: space-between; align-items: center;
     }
-
-    /* 상태 배지 */
-    .status-box {
-      background: #ebf8ff; border: 1px solid #bee3f8; color: #2b6cb0;
-      padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      text-align: center; margin-bottom: 14px;
-    }
-    .status-box.done { background: #ecfdf5; border-color: #a7f3d0; color: var(--success); }
 
     /* 아코디언 공통 스타일 */
     .accordion-card {
@@ -136,7 +131,7 @@
       border-bottom: 1px solid #f3f4f6; font-size: 14px; gap: 12px;
     }
     .info-row:last-child { border-bottom: none; }
-    .info-label { color: var(--sub); flex-shrink: 0; width: 120px; }
+    .info-label { color: var(--sub); flex-shrink: 0; width: 125px; }
     .info-val { font-weight: 600; text-align: right; word-break: keep-all; }
     .time-helper {
       display: block; font-size: 11.5px; font-weight: 500; color: #dc2626; margin-top: 3px;
@@ -205,15 +200,11 @@
 
   <!-- 메인 앱 -->
   <div id="app">
-    <!-- 상단 헤더 -->
+    <!-- 상단 딥네이비 배너 -->
     <div class="header">
-      <div class="badge" id="ui-channel">-</div>
-      <h1><span id="ui-name">인플루언서님</span>, 환영합니다!</h1>
-      <p id="ui-product">-</p>
+      <div class="brand-wordmark">E-LAND CRUISE</div>
+      <h1 class="header-status-title" id="ui-header-status">-</h1>
     </div>
-
-    <!-- 진행 상태 표시 -->
-    <div id="ui-status-box" class="status-box">-</div>
 
     <!-- [Step 1] 예약 미신청 시 Tally 신청 버튼 -->
     <div id="step1-section" class="card hidden">
@@ -291,9 +282,17 @@
       </div>
     </div>
 
-    <!-- [Step 2~4] 예약 상세 정보 -->
+    <!-- [Step 2~4] 탑승 및 예약 정보 -->
     <div id="booking-detail-section" class="card hidden">
       <div class="card-title">🚢 탑승 및 예약 정보</div>
+      <div class="info-row">
+        <span class="info-label">성함</span>
+        <span class="info-val" id="ui-name">-</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">상품명</span>
+        <span class="info-val" id="ui-product">-</span>
+      </div>
       <div class="info-row">
         <span class="info-label">방문일</span>
         <span class="info-val" id="ui-date">-</span>
@@ -507,22 +506,17 @@
       const u = currentUser;
       const step = getCurrentStep(u);
 
-      // 기본 헤더
-      document.getElementById("ui-channel").textContent = u.채널 || "초청 인플루언서";
-      document.getElementById("ui-name").textContent = u.성함 ? `${u.성함}님` : "인플루언서님";
-      document.getElementById("ui-product").textContent = u.상품 || "-";
-
-      // 통합 상태 텍스트
-      const apply = (u.예약신청여부 || "").trim();
-      const confirm = (u.방문확정여부 || "").trim();
-      let statusText = "예약 전";
-      if (step === 4) statusText = "방문 및 탑승 확인 완료";
-      else if (confirm === "예약 완료") statusText = "방문 확정 완료";
-      else if (apply === "예약 신청" && confirm === "미예약") statusText = "방문 확정 전 (영업일 기준 1~2일 소요)";
-
-      const statusBox = document.getElementById("ui-status-box");
-      statusBox.textContent = `진행 상태: ${statusText}`;
-      if (step >= 3) statusBox.classList.add("done");
+      // 상단 딥네이비 배너 상태 문구 분기
+      const headerStatusEl = document.getElementById("ui-header-status");
+      if (step === 1) {
+        headerStatusEl.innerHTML = "초청 예약을<br>먼저 완료해 주세요";
+      } else if (step === 2) {
+        headerStatusEl.innerHTML = "예약 확정을<br>기다리고 있어요";
+      } else if (step === 3) {
+        headerStatusEl.innerHTML = "예약 확정 완료!<br>방문을 기다리고 있어요";
+      } else {
+        headerStatusEl.innerHTML = "탑승 완료!<br>소중한 후기 부탁드려요";
+      }
 
       // 단계별 섹션 노출 제어
       document.getElementById("step1-section").classList.toggle("hidden", step !== 1 || Boolean(u.성함 && u.성함.trim() !== ""));
@@ -534,7 +528,9 @@
       document.getElementById("booking-detail-section").classList.toggle("hidden", !showFromStep2);
       document.getElementById("visit-guide-section").classList.toggle("hidden", !showFromStep2);
 
-      // 탑승 상세 정보
+      // 탑승 및 예약 정보 (성함 & 상품명 포함)
+      document.getElementById("ui-name").textContent = u.성함 ? `${u.성함}님` : "-";
+      document.getElementById("ui-product").textContent = u.상품 || "-";
       document.getElementById("ui-date").textContent = u.방문일 || "-";
       document.getElementById("ui-time").textContent = u.탑승시간 || "-";
 
