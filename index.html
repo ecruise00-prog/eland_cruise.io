@@ -16,9 +16,9 @@
       --success: #059669;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; }
-    body { background-color: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 110px; }
     
-    /* 로딩 & 차단 화면 */
+    /* 로딩 화면 */
     #loading-screen {
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       height: 100vh; font-size: 15px; color: var(--sub); font-weight: 500;
@@ -63,25 +63,95 @@
     }
     .status-box.done { background: #ecfdf5; border-color: #a7f3d0; color: var(--success); }
 
+    /* 아코디언 공통 스타일 */
+    .accordion-card {
+      background: var(--card); border-radius: 16px; margin-bottom: 14px;
+      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 18px; cursor: pointer; user-select: none;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .accordion-header-text h2 {
+      font-size: 18px; font-weight: 800; color: #111827; letter-spacing: -0.3px;
+    }
+    .accordion-sub {
+      margin-top: 6px; font-size: 12px; color: var(--sub); line-height: 1.45;
+    }
+    .accordion-chevron {
+      font-size: 13px; color: var(--sub); transition: transform 0.2s ease;
+      margin-top: 4px; flex-shrink: 0;
+    }
+    .accordion-card.open .accordion-chevron { transform: rotate(180deg); }
+    .accordion-body {
+      display: none; padding: 0 18px 18px 18px;
+    }
+    .accordion-card.open .accordion-body { display: block; }
+
+    /* 주의사항 & 방문방법 내부 박스 */
+    .inner-gray-box {
+      background: #f8fafc; border: 1px solid #eef2f6; border-radius: 12px;
+      padding: 16px; font-size: 13.5px; color: #334155;
+    }
+    .notice-group { margin-bottom: 16px; }
+    .notice-group:last-child { margin-bottom: 0; }
+    .notice-group-title {
+      font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px;
+    }
+    .notice-list { list-style: none; padding-left: 2px; }
+    .notice-list li {
+      position: relative; padding-left: 12px; margin-bottom: 6px; line-height: 1.45;
+    }
+    .notice-list li:last-child { margin-bottom: 0; }
+    .notice-list li::before {
+      content: "•"; position: absolute; left: 0; color: #64748b; font-weight: bold;
+    }
+    .notice-sub-note {
+      display: block; font-size: 12.5px; color: #64748b; margin-top: 1px;
+    }
+
+    /* 방문 방법 바 스타일 */
+    .visit-accordion {
+      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 14px; margin-bottom: 14px;
+    }
+    .visit-accordion .accordion-header {
+      padding: 15px 18px; align-items: center;
+    }
+    .visit-accordion .accordion-header-text h2 {
+      font-size: 15.5px; font-weight: 800; color: #0f172a;
+    }
+    .visit-accordion .accordion-chevron { margin-top: 0; }
+    .visit-steps {
+      background: #ffffff; border-radius: 10px; padding: 14px 16px;
+      font-size: 13.5px; color: #1e293b; line-height: 1.7;
+    }
+    .visit-steps p { margin-bottom: 6px; }
+    .visit-steps p:last-child { margin-bottom: 0; }
+    .visit-steps .indent { padding-left: 18px; color: #475569; font-size: 13px; display: block; margin-top: -2px; }
+
     /* 정보 테이블 */
     .info-row {
-      display: flex; justify-content: space-between; padding: 9px 0;
+      display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 0;
       border-bottom: 1px solid #f3f4f6; font-size: 14px; gap: 12px;
     }
     .info-row:last-child { border-bottom: none; }
-    .info-label { color: var(--sub); flex-shrink: 0; width: 85px; }
+    .info-label { color: var(--sub); flex-shrink: 0; width: 120px; }
     .info-val { font-weight: 600; text-align: right; word-break: keep-all; }
+    .time-helper {
+      display: block; font-size: 11.5px; font-weight: 500; color: #dc2626; margin-top: 3px;
+    }
 
     /* 버튼 스타일 */
     .btn {
       display: block; width: 100%; padding: 13px; border: none; border-radius: 10px;
       font-size: 15px; font-weight: 700; cursor: pointer; text-align: center;
-      transition: opacity 0.15s; margin-top: 8px;
+      text-decoration: none; transition: opacity 0.15s; margin-top: 8px;
     }
     .btn:active { opacity: 0.8; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); font-size: 13px; padding: 10px; }
+    .btn-faq { background: #ffffff; color: #374151; border: 1px solid #d1d5db; font-size: 14px; padding: 13px; }
     .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; margin-top: 0; border-radius: 8px; }
 
     /* 키워드 & 가이드 박스 */
@@ -102,28 +172,27 @@
     .promo-name { font-size: 15px; font-weight: 700; margin: 6px 0 4px; }
     .promo-desc { font-size: 13px; color: var(--sub); margin-bottom: 8px; }
 
-    /* 현장 체크인 모달 */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-      justify-content: center; align-items: center; z-index: 999; padding: 20px;
+    /* 플로팅 카카오 챗봇 버튼 */
+    .floating-kakao {
+      position: fixed; right: 16px; bottom: 18px; z-index: 900;
+      display: flex; flex-direction: column; align-items: center;
+      text-decoration: none; cursor: pointer;
     }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: #fff; width: 100%; max-width: 340px; border-radius: 16px;
-      padding: 24px 20px; text-align: center;
+    .kakao-icon-box {
+      width: 54px; height: 54px; background-color: #FEE500; border-radius: 15px;
+      display: flex; justify-content: center; align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s ease;
     }
-    .modal-box h3 { font-size: 18px; margin-bottom: 8px; }
-    .modal-box p { font-size: 13px; color: var(--sub); margin-bottom: 16px; }
-    .pin-input {
-      width: 100%; padding: 14px; font-size: 20px; text-align: center; letter-spacing: 6px;
-      border: 2px solid var(--border); border-radius: 10px; margin-bottom: 14px; font-weight: 700;
+    .floating-kakao:active .kakao-icon-box { transform: scale(0.95); }
+    .kakao-label {
+      margin-top: 5px; background: rgba(255, 255, 255, 0.92);
+      padding: 3px 7px; border-radius: 6px; text-align: center;
+      font-size: 10.5px; font-weight: 700; color: #1f2937; line-height: 1.25;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
-    .pin-input:focus { outline: none; border-color: var(--primary); }
-    .modal-actions { display: flex; gap: 8px; }
-    .modal-actions .btn { margin-top: 0; }
 
     .hidden { display: none !important; }
-    .notice-box { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 12px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -163,21 +232,63 @@
       </p>
     </div>
 
-    <!-- [Step 3] 방문 확정 완료 -> 현장 체크인 CTA -->
-    <div id="step3-cta-section" class="card hidden">
-      <div class="card-title">🎟️ 현장 매표소 탑승 확인</div>
-      <p style="font-size:13px; color:#4b5563; margin-bottom:10px;">
-        선착장 매표소 방문 시 직원에게 본 화면을 보여주시고 현장 확인번호를 입력해주세요.
-      </p>
-      <button id="btn-open-checkin" class="btn btn-accent">현장 체크인 (직원 확인용)</button>
-    </div>
+    <!-- [Step 2~4] (필독) 주의사항 확인하기 아코디언 -->
+    <div id="must-read-section" class="accordion-card hidden">
+      <div class="accordion-header" onclick="toggleAccordion('must-read-section')">
+        <div class="accordion-header-text">
+          <h2>(필독) 주의사항 확인하기</h2>
+          <div class="accordion-sub">
+            ※ 크리에이터 권익 보호를 위해, 주의사항을 반드시 확인해 주세요.<br>
+            ※ 주의사항 미숙지시, 당일 현장에서 이용이 불가할 수 있습니다.
+          </div>
+        </div>
+        <span class="accordion-chevron">▼</span>
+      </div>
+      <div class="accordion-body">
+        <div class="inner-gray-box">
+          <div class="notice-group">
+            <div class="notice-group-title">탑승 및 방문 전 확인사항</div>
+            <ul class="notice-list">
+              <li>
+                <strong>출항 시간:</strong> 사전 수속 위해 출항 20분 전 도착하기
+                <span class="notice-sub-note">(출항 임박해 도착시 탑승 불가)</span>
+              </li>
+              <li>
+                <strong>예약 확정:</strong> 방문 전 예약 확정 필수
+                <span class="notice-sub-note">(미확정 방문/당일,전일 예약/당일 일정 변경 불가)</span>
+              </li>
+            </ul>
+          </div>
 
-    <!-- [Step 4] 방문(체크인) 완료 -->
-    <div id="step4-section" class="card hidden">
-      <div class="card-title" style="color:var(--success);">✅ 탑승 체크인 완료</div>
-      <p style="font-size:14px; color:#4b5563;">
-        현장 방문 확인이 완료되었습니다. 즐거운 한강 유람선 탑승 되세요!
-      </p>
+          <div class="notice-group">
+            <div class="notice-group-title">오시는 길/우천 안내</div>
+            <ul class="notice-list">
+              <li>
+                <strong>교통:</strong> 혼잡 구간이므로 대중교통 권장
+                <span class="notice-sub-note">(차량 이용 시 여유 있게 출발)</span>
+              </li>
+              <li>
+                <strong>우천운항:</strong> 비가 와도 정상 운항
+                <span class="notice-sub-note">(결항 시에는 문자로 개별 안내)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="notice-group">
+            <div class="notice-group-title">반려견 동반 및 현장 안내</div>
+            <ul class="notice-list">
+              <li>
+                <strong>반려견 동반:</strong> 이탈 방지용 캔넬/가방 지참 필수
+                <span class="notice-sub-note">(미지참 시 탑승 불가/개모차 불가)</span>
+              </li>
+              <li>
+                <strong>문의 접수:</strong> 페이지 내 '문의하기' 버튼으로만 가능
+                <span class="notice-sub-note">(현장 직원 문의 접수X)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- [Step 2~4] 예약 상세 정보 -->
@@ -189,30 +300,47 @@
       </div>
       <div class="info-row">
         <span class="info-label">탑승시간</span>
-        <span class="info-val" id="ui-time">-</span>
+        <div class="info-val">
+          <span id="ui-time">-</span>
+          <span class="time-helper">*출항 20분 전 매표소 도착해 주세요</span>
+        </div>
       </div>
       <div class="info-row" id="row-dock">
         <span class="info-label">선착장</span>
         <span class="info-val" id="ui-dock">-</span>
       </div>
       <div class="info-row">
-        <span class="info-label">제공 인원</span>
+        <span class="info-label">방문 인원</span>
         <span class="info-val" id="ui-counts">-</span>
       </div>
       <div class="info-row" id="row-add-counts">
-        <span class="info-label">추가 인원</span>
+        <span class="info-label">추가인원(현장 결제)</span>
         <span class="info-val" id="ui-add-counts">-</span>
       </div>
 
-      <!-- 선착장별 안내 (여의도 / 잠실 분기) -->
-      <div id="notice-yeouido" class="notice-box hidden">
-        📍 <strong>여의도 선착장 안내:</strong> 여의나루역 3번 출구 도보 7분 거리입니다. 출항 20분 전까지 매표소에서 발권을 완료해주세요.
-      </div>
-      <div id="notice-jamsil" class="notice-box hidden">
-        📍 <strong>잠실 선착장 안내:</strong> 잠실새내역/잠실한강공원 내 매표소로 출항 20분 전까지 도착해주세요.
-      </div>
+      <a id="btn-dock-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline hidden">📍 선착장 지도/위치 보기</a>
+    </div>
 
-      <button id="btn-copy-dock" class="btn btn-outline hidden">📍 선착장 주소 복사</button>
+    <!-- [Step 2~4] (전날 꼭! 확인하세요) 방문 방법 아코디언 -->
+    <div id="visit-guide-section" class="accordion-card visit-accordion hidden">
+      <div class="accordion-header" onclick="toggleAccordion('visit-guide-section')">
+        <div class="accordion-header-text">
+          <h2>(전날 꼭! 확인하세요) 방문 방법</h2>
+        </div>
+        <span class="accordion-chevron">▼</span>
+      </div>
+      <div class="accordion-body">
+        <div style="font-size:14.5px; font-weight:800; color:#0f172a; margin-bottom:10px;">방문 방법</div>
+        <div class="visit-steps">
+          <p>① 출항 20분 전까지 매표소 도착, 승선신고서 작성</p>
+          <p>
+            ② 작성 후 성인 전원의 신분증과 함께 카운터 제출
+            <span class="indent">(사진,모바일 가능)</span>
+          </p>
+          <p>③ 초청입니다+이름 확인 후 지류 티켓 발권</p>
+          <p>④ 승선장에서 승무원 안내에 따라 승선</p>
+        </div>
+      </div>
     </div>
 
     <!-- 콘텐츠 제작 가이드라인 & 키워드 -->
@@ -234,24 +362,23 @@
         <div class="copy-box-content" id="ui-main-kw">-</div>
       </div>
 
-      <div id="box-travel-kw" class="copy-box hidden">
+      <div id="box-product-point" class="copy-box hidden">
         <div class="copy-box-header">
           <span class="copy-box-title">상품 포인트</span>
           <button class="btn btn-outline btn-sm" onclick="copyText('상품포인트', '상품 포인트가 복사되었습니다!')">복사</button>
         </div>
-        <div class="copy-box-content" id="ui-travel-kw">-</div>
+        <div class="copy-box-content" id="ui-product-point">-</div>
       </div>
 
-      <div id="box-cruise-kw" class="copy-box hidden">
+      <div id="box-notice-info" class="copy-box hidden">
         <div class="copy-box-header">
           <span class="copy-box-title">유의사항</span>
           <button class="btn btn-outline btn-sm" onclick="copyText('유의사항', '유의사항이 복사되었습니다!')">복사</button>
         </div>
-        <div class="copy-box-content" id="ui-cruise-kw">-</div>
+        <div class="copy-box-content" id="ui-notice-info">-</div>
       </div>
 
       <button id="btn-copy-product" class="btn btn-outline hidden">🔗 상품 예약 링크 복사</button>
-      <button id="btn-copy-tracker" class="btn btn-primary hidden">🖼️ 공정위 인증 배너 복사 (Ctrl+V)</button>
     </div>
 
     <!-- 진행 중인 프로모션 목록 -->
@@ -259,30 +386,38 @@
       <div class="card-title">🎉 함께 안내하면 좋은 프로모션</div>
       <div id="promo-list"></div>
     </div>
+
+    <!-- 최하단 단독 자주 묻는 질문 버튼 -->
+    <a href="https://www.elandcruise.com/CsCenter/FaqList.aspx" target="_blank" rel="noopener noreferrer" class="btn btn-faq">
+      ❓ 자주 묻는 질문 (FAQ)
+    </a>
   </div>
 
-  <!-- 현장 체크인 PIN 입력 모달 -->
-  <div id="checkin-modal" class="modal-overlay">
-    <div class="modal-box">
-      <h3>현장 확인번호 입력</h3>
-      <p>매표소 직원이 안내하는 4자리 번호를 입력해주세요.</p>
-      <input type="tel" id="pin-input" class="pin-input" inputmode="numeric" maxlength="4" placeholder="••••" />
-      <div class="modal-actions">
-        <button id="btn-close-modal" class="btn btn-outline">취소</button>
-        <button id="btn-submit-pin" class="btn btn-primary">확인 완료</button>
-      </div>
+  <!-- 우측 하단 플로팅 카카오 챗봇 버튼 -->
+  <a href="https://pf.kakao.com/_xdMuwX/chat" target="_blank" rel="noopener noreferrer" class="floating-kakao" aria-label="카카오톡 챗봇 문의하기">
+    <div class="kakao-icon-box">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 5C9.71573 5 3 10.2286 3 16.6786C3 20.8407 5.79246 24.4926 10.0257 26.5542L8.58789 31.8384C8.46311 32.2971 8.98386 32.6626 9.3834 32.3963L15.6584 28.2133C16.4259 28.3132 17.2075 28.3571 18 28.3571C26.2843 28.3571 33 23.1286 33 16.6786C33 10.2286 26.2843 5 18 5Z" fill="#391B1B"/>
+        <text x="18" y="19.5" text-anchor="middle" fill="#FEE500" font-size="8.5" font-weight="900" font-family="sans-serif" letter-spacing="-0.3">TALK</text>
+      </svg>
     </div>
-  </div>
+    <div class="kakao-label">챗봇 문의하기<br>타 채널 문의접수X</div>
+  </a>
 
   <script>
     // ==========================================================================
-    // ⚙️ 설정 (기존 프레이머 코드와 동일)
+    // ⚙️ 설정 (기존 GAS 웹앱 URL과 동일)
     // ==========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJ7niaLdwCeX8wzkcfUDY-1LyBnyt8KIwgeoFO2sGYHMrR6rGhLQ05d3A7Mw4vJv2J/exec";
     const TALLY_BASE_URL = "https://tally.so/r/b5xO61";
 
     let currentUser = null;
-    let isSubmittingCheckIn = false;
+
+    // 아코디언 토글 함수
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("open");
+    }
 
     // 세션 유틸
     function getSessionData() {
@@ -392,9 +527,12 @@
       // 단계별 섹션 노출 제어
       document.getElementById("step1-section").classList.toggle("hidden", step !== 1 || Boolean(u.성함 && u.성함.trim() !== ""));
       document.getElementById("step2-section").classList.toggle("hidden", step !== 2);
-      document.getElementById("step3-cta-section").classList.toggle("hidden", step !== 3);
-      document.getElementById("step4-section").classList.toggle("hidden", step !== 4);
-      document.getElementById("booking-detail-section").classList.toggle("hidden", step < 2);
+      
+      // 2단계 이상일 때 노출되는 섹션들
+      const showFromStep2 = step >= 2;
+      document.getElementById("must-read-section").classList.toggle("hidden", !showFromStep2);
+      document.getElementById("booking-detail-section").classList.toggle("hidden", !showFromStep2);
+      document.getElementById("visit-guide-section").classList.toggle("hidden", !showFromStep2);
 
       // 탑승 상세 정보
       document.getElementById("ui-date").textContent = u.방문일 || "-";
@@ -402,14 +540,11 @@
 
       if (isValidValue(u.선착장)) {
         document.getElementById("ui-dock").textContent = u.선착장;
-        const dockStr = String(u.선착장);
-        if (dockStr.includes("여의도")) document.getElementById("notice-yeouido").classList.remove("hidden");
-        if (dockStr.includes("잠실")) document.getElementById("notice-jamsil").classList.remove("hidden");
       } else {
         document.getElementById("row-dock").classList.add("hidden");
       }
 
-      // 기본 인원 조합
+      // 방문 인원 조합
       const counts = [];
       if (Number(u.대인) > 0) counts.push(`대인 ${u.대인}인`);
       if (Number(u.소인) > 0) counts.push(`소인 ${u.소인}인`);
@@ -417,7 +552,7 @@
       if (Number(u["36개월미만"]) > 0) counts.push(`36개월미만 ${u["36개월미만"]}인(등본지참/정부24,사진 가능)`);
       document.getElementById("ui-counts").textContent = counts.length > 0 ? counts.join(", ") : "-";
 
-      // 추가 인원 조합
+      // 추가인원(현장 결제) 조합
       const addCounts = [];
       if (Number(u.대인추가) > 0) addCounts.push(`대인 ${u.대인추가}명`);
       if (Number(u.소인추가) > 0) addCounts.push(`소인 ${u.소인추가}명`);
@@ -430,11 +565,14 @@
         document.getElementById("row-add-counts").classList.add("hidden");
       }
 
-      // 선착장 주소 복사 버튼
+      // 선착장 링크 열기 버튼 설정
       if (isValidValue(u.선착장주소) && u.선착장주소 !== "등록된 주소가 없습니다.") {
-        const btnDock = document.getElementById("btn-copy-dock");
+        const btnDock = document.getElementById("btn-dock-link");
+        const rawAddr = String(u.선착장주소).trim();
+        btnDock.href = /^https?:\/\//i.test(rawAddr)
+          ? rawAddr
+          : `https://map.naver.com/v5/search/${encodeURIComponent(rawAddr)}`;
         btnDock.classList.remove("hidden");
-        btnDock.onclick = () => copyRaw(u.선착장주소, "선착장 지도 정보가 복사되었습니다!");
       }
 
       // 가이드라인 & 키워드
@@ -447,24 +585,19 @@
         document.getElementById("ui-main-kw").textContent = u.필수키워드;
       }
       if (isValidValue(u.상품포인트)) {
-        document.getElementById("box-travel-kw").classList.remove("hidden");
-        document.getElementById("ui-travel-kw").textContent = u.상품포인트;
+        document.getElementById("box-product-point").classList.remove("hidden");
+        document.getElementById("ui-product-point").textContent = u.상품포인트;
       }
       if (isValidValue(u.유의사항)) {
-        document.getElementById("box-cruise-kw").classList.remove("hidden");
-        document.getElementById("ui-cruise-kw").textContent = u.유의사항;
+        document.getElementById("box-notice-info").classList.remove("hidden");
+        document.getElementById("ui-notice-info").textContent = u.유의사항;
       }
 
-      // 상품 링크 & 트래킹 배너 복사
+      // 상품 링크 복사
       if (isValidValue(u.상품링크)) {
         const btnProd = document.getElementById("btn-copy-product");
         btnProd.classList.remove("hidden");
         btnProd.onclick = () => copyRaw(u.상품링크, "상품 링크가 클립보드에 복사되었습니다!");
-      }
-      if (isValidValue(u.트래킹이미지) && !String(u.트래킹이미지).includes("등록된 이미지가 없습니다")) {
-        const btnTracker = document.getElementById("btn-copy-tracker");
-        btnTracker.classList.remove("hidden");
-        btnTracker.onclick = copyRichTracker;
       }
 
       // 프로모션 리스트 렌더링
@@ -529,76 +662,9 @@
       copyRaw(url, "프로모션 링크가 복사되었습니다!");
     }
 
-    async function copyRichTracker() {
-      const targetHtml = currentUser?.트래킹이미지;
-      if (!targetHtml) return;
-      try {
-        const htmlBlob = new Blob([targetHtml], { type: "text/html" });
-        const textBlob = new Blob([targetHtml], { type: "text/plain" });
-        await navigator.clipboard.write([new ClipboardItem({ "text/html": htmlBlob, "text/plain": textBlob })]);
-        alert("인증 배너 복사 완료! 블로그에 Ctrl+V로 붙여넣으세요.");
-      } catch (e) {
-        console.error(e);
-        alert("브라우저 보안 정책으로 복사에 실패했습니다. 크롬 브라우저를 이용해주세요.");
-      }
-    }
-
-    // 이벤트 바인딩 (Tally 이동 & 체크인 모달)
+    // Tally 이동 버튼
     document.getElementById("btn-tally").onclick = () => {
       window.open(`${TALLY_BASE_URL}?code=${encodeURIComponent(currentUser?.코드 || "")}`, "_blank");
-    };
-
-    const modal = document.getElementById("checkin-modal");
-    const pinInput = document.getElementById("pin-input");
-
-    document.getElementById("btn-open-checkin").onclick = () => {
-      pinInput.value = "";
-      modal.classList.add("open");
-      setTimeout(() => pinInput.focus(), 60);
-    };
-
-    document.getElementById("btn-close-modal").onclick = () => modal.classList.remove("open");
-
-    pinInput.oninput = (e) => {
-      e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
-    };
-
-    document.getElementById("btn-submit-pin").onclick = async () => {
-      if (isSubmittingCheckIn) return;
-      const pin = pinInput.value.trim();
-      if (pin.length !== 4) {
-        alert("4자리 PIN 번호를 정확히 입력해주세요.");
-        return;
-      }
-
-      isSubmittingCheckIn = true;
-      const btn = document.getElementById("btn-submit-pin");
-      btn.textContent = "확인 중...";
-
-      try {
-        const reqUrl = `${APPS_SCRIPT_URL}?action=checkin&code=${encodeURIComponent(currentUser.코드 || "")}&pin=${encodeURIComponent(pin)}`;
-        const res = await fetch(reqUrl);
-        if (!res.ok) throw new Error("서버 응답 오류");
-        const result = await res.json();
-
-        if (!result?.success) {
-          alert(`❌ ${result?.message || "유효하지 않은 현장 확인번호입니다."}`);
-          modal.classList.remove("open");
-          return;
-        }
-
-        alert("✅ 방문이 확인되었습니다.");
-        currentUser.방문여부 = new Date().toLocaleString();
-        sessionStorage.setItem("influencer_session", JSON.stringify(currentUser));
-        modal.classList.remove("open");
-        renderApp();
-      } catch (err) {
-        console.error(err);
-        alert("❌ 방문 확인 중 오류가 발생했습니다. 다시 시도해주세요.");
-      } finally {
-        isSubmittingCheckIn = false;
-        btn.textContent = "확인 완료";
-      }
     };
 
     // 실행
