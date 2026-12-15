@@ -237,7 +237,7 @@
       <div id="box-travel-kw" class="copy-box hidden">
         <div class="copy-box-header">
           <span class="copy-box-title">상품 포인트</span>
-          <button class="btn btn-outline btn-sm" onclick="copyText('여행키워드', '상품 포인트가 복사되었습니다!')">복사</button>
+          <button class="btn btn-outline btn-sm" onclick="copyText('상품포인트', '상품 포인트가 복사되었습니다!')">복사</button>
         </div>
         <div class="copy-box-content" id="ui-travel-kw">-</div>
       </div>
@@ -245,7 +245,7 @@
       <div id="box-cruise-kw" class="copy-box hidden">
         <div class="copy-box-header">
           <span class="copy-box-title">유의사항</span>
-          <button class="btn btn-outline btn-sm" onclick="copyText('유람선키워드', '유의사항이 복사되었습니다!')">복사</button>
+          <button class="btn btn-outline btn-sm" onclick="copyText('유의사항', '유의사항이 복사되었습니다!')">복사</button>
         </div>
         <div class="copy-box-content" id="ui-cruise-kw">-</div>
       </div>
@@ -446,13 +446,13 @@
         document.getElementById("box-main-kw").classList.remove("hidden");
         document.getElementById("ui-main-kw").textContent = u.필수키워드;
       }
-      if (isValidValue(u.여행키워드)) {
+      if (isValidValue(u.상품포인트)) {
         document.getElementById("box-travel-kw").classList.remove("hidden");
-        document.getElementById("ui-travel-kw").textContent = u.여행키워드;
+        document.getElementById("ui-travel-kw").textContent = u.상품포인트;
       }
-      if (isValidValue(u.유람선키워드)) {
+      if (isValidValue(u.유의사항)) {
         document.getElementById("box-cruise-kw").classList.remove("hidden");
-        document.getElementById("ui-cruise-kw").textContent = u.유람선키워드;
+        document.getElementById("ui-cruise-kw").textContent = u.유의사항;
       }
 
       // 상품 링크 & 트래킹 배너 복사
